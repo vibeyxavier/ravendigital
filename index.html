@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdro
 .hero{padding:clamp(36px,6vw,72px) 0 28px}
 .hero h1{max-width:920px;margin:0 auto}
 .lede{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:740px;margin:22px auto 0}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:760px;margin:32px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:760px;margin:32px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
 .facts div{background:#fff;border-radius:12px;padding:14px 8px;text-align:center}
 .facts b{display:block;font:800 32px/1 "Bricolage Grotesque",sans-serif;color:var(--red);letter-spacing:-.03em}
 .facts span{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
@@ -66,7 +66,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdro
 .cal{border:2px dashed #D6D3CC;border-radius:16px;min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);padding:18px}
 .cal iframe{border:0;width:100%;min-height:640px;border-radius:12px}
 .proof{background:var(--ink);color:#fff;padding:clamp(36px,6vw,64px) 0}
-.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.proof .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .proof article{padding:8px 22px;text-align:center}
 .proof article+article{border-left:1px solid rgba(255,255,255,.14)}
 .proof b{display:block;font:800 clamp(40px,5vw,56px)/1 "Bricolage Grotesque",sans-serif;color:var(--red);letter-spacing:-.04em}
@@ -136,12 +136,11 @@ body{padding-bottom:84px}
 <section class="wrap hero">
 <div class="narrow">
 <div class="kicker">Free AI Visibility Audit</div>
-<h1>Get recommended by AI in <span class="mark">90 days</span>, or we keep working with <span class="mark">no management fee</span>.</h1>
-<p class="lede">Your buyers are asking ChatGPT, Gemini, Claude and Perplexity who to hire. We show you whether your business is in the answer, which competitors get named instead, and what it will take to change that. You keep the report whether or not we work together.</p>
+<h1>Get recommended by AI in <span class="mark">90 days</span>, or we keep working <span class="mark">for free</span>.</h1>
+<p class="lede">Your customers are asking ChatGPT, Gemini, Claude, and Perplexity who to buy from and your business is missing. We show you exactly where you are missing in the results and which competitors are showing up, and what it will take to change that.</p>
 </div>
 <div class="facts" aria-label="What the audit includes">
 <div><b>30</b><span>minute call</span></div>
-<div><b>100</b><span>buyer questions</span></div>
 <div><b>6</b><span>AI platforms</span></div>
 <div><b>$0</b><span>to see your results</span></div>
 </div>
@@ -154,8 +153,8 @@ body{padding-bottom:84px}
 <section id="apply" class="apply"><div class="wrap">
 <div class="form" id="formCard">
 <form id="step1" novalidate>
-<h2 style="font-size:32px;text-align:center;margin-bottom:6px">Where should we send your audit?</h2>
-<p class="soft" style="text-align:center;margin-bottom:22px">Tell us who to scan. This takes about a minute, and there is no card to enter.</p>
+<h2 style="font-size:32px;text-align:center;margin-bottom:6px">Who is the audit for?</h2>
+<p class="soft" style="text-align:center;margin-bottom:22px">Enter your information below so we can start the audit before your call.</p>
 <div class="grid2">
 <label class="f">First name<input id="first" name="first_name" autocomplete="given-name" required></label>
 <label class="f">Last name<input id="last" name="last_name" autocomplete="family-name" required></label>
@@ -168,7 +167,7 @@ body{padding-bottom:84px}
 </div>
 <div class="err" id="err1" role="alert"></div>
 <button class="btn" type="submit" style="width:100%">Continue</button>
-<p class="lock">100% private. No commitment. No credit card.</p>
+<p class="lock">Submitting your information is consent to receive marketing communication via email and SMS.</p>
 </form>
 
 <form id="step2" novalidate hidden>
@@ -208,7 +207,6 @@ body{padding-bottom:84px}
 <article><b>58%</b><span>fewer clicks on the number one Google result when an AI Overview appears</span><small>Source: Ahrefs study of 300,000 keywords, December 2025 data</small></article>
 <article><b>25%</b><span>drop in traditional search volume predicted for 2026 as buyers move to AI chat</span><small>Source: Gartner forecast, February 2024</small></article>
 <article><b>6</b><span>platforms in every audit: ChatGPT, Google AI Overviews, Gemini, Claude, Perplexity and Copilot</span><small>What the free audit covers</small></article>
-<article><b>100</b><span>real buyer questions we run in your market before the call</span><small>You keep the full report</small></article>
 </div>
 </section>
 
@@ -216,7 +214,7 @@ body{padding-bottom:84px}
 <div class="narrow">
 <div class="kicker">What we do</div>
 <h2>Four signals decide who AI recommends.</h2>
-<p class="soft" style="font-size:18px;margin-top:16px">An assistant does not hand out a list of links. It names the businesses it trusts. We fix the four signals it reads, then rerun the same buyer questions every week so you can see the change.</p>
+<p class="soft" style="font-size:18px;margin-top:16px">AI search doesn't just hand out a list of links, it picks the business with the most trust signals. We fix those signals so you show up for all your potential buyer questions.</p>
 </div>
 <div class="cards">
 <article class="card">
@@ -268,7 +266,7 @@ body{padding-bottom:84px}
 <p class="miss">If nobody else is talking about you, the assistant has little reason to put you in the answer.</p>
 </article>
 </div>
-<div style="text-align:center;margin-top:36px"><a class="btn" href="#apply">Get your free AI Visibility Audit</a><p class="soft" style="margin-top:10px;font-size:14px">We build the scan around your market. The call is free.</p></div>
+<div style="text-align:center;margin-top:36px"><a class="btn" href="#apply">Get your free AI Visibility Audit</a><p class="soft" style="margin-top:10px;font-size:14px">We run a custom scan for your business on the call.</p></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
@@ -307,7 +305,7 @@ body{padding-bottom:84px}
 </section>
 
 <section class="final"><div class="wrap">
-<h2 style="max-width:860px">Right now an assistant is recommending someone in your market. Make sure it is you.</h2>
+<h2 style="max-width:860px">Right now AI search is recommending someone in your market and you are invisible. Let's fix that today.</h2>
 <a class="btn" href="#apply">Get your free AI Visibility Audit</a>
 </div></section>
 </main>
