@@ -1,0 +1,14 @@
+{
+  "name": "raven-digital-marketing-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Landing page and booking page for Raven Digital Marketing (AI search visibility agency).",
+  "scripts": {
+    "dev": "vercel dev",
+    "preview": "npx serve ."
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
