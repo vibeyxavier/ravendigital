@@ -63,8 +63,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdro
 .row{display:flex;gap:10px}.row .btn{flex:1}
 .fine{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
 .lock{display:flex;justify-content:center;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-top:14px}
-.cal{border:2px dashed #D6D3CC;border-radius:16px;min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);padding:18px}
-.cal iframe{border:0;width:100%;min-height:640px;border-radius:12px}
+.cal{border:2px dashed #D6D3CC;border-radius:16px;min-height:700px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);padding:18px}
+.cal iframe,.cal .calendly-inline-widget{border:0;width:100%;min-width:320px;height:700px;border-radius:12px}
 .proof{background:var(--ink);color:#fff;padding:clamp(36px,6vw,64px) 0}
 .proof .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .proof article{padding:8px 22px;text-align:center}
@@ -413,11 +413,23 @@ $("step2").addEventListener("submit", e => {
   }
   if (CONFIG.calendarUrl) {
     const u = new URL(CONFIG.calendarUrl);
-    u.searchParams.set("name", lead.first_name + " " + lead.last_name);
-    ["first_name","last_name","email","phone"].forEach(k => u.searchParams.set(k, lead[k]));
-    const f = document.createElement("iframe");
-    f.src = u.toString(); f.title = "Book your audit walkthrough"; f.loading = "lazy";
-    $("cal").replaceChildren(f); $("cal").style.border = "0"; $("cal").style.padding = "0";
+    const name = [lead.first_name, lead.last_name].filter(Boolean).join(" ");
+    if (name) u.searchParams.set("name", name);
+    if (lead.email) u.searchParams.set("email", lead.email);
+    const widget = document.createElement("div");
+    widget.className = "calendly-inline-widget";
+    widget.setAttribute("data-url", u.toString());
+    widget.style.minWidth = "320px";
+    widget.style.height = "700px";
+    $("cal").replaceChildren(widget);
+    $("cal").style.border = "0";
+    $("cal").style.padding = "0";
+    if (!document.querySelector("script[src*='assets.calendly.com']")) {
+      const script = document.createElement("script");
+      script.src = "https://assets.calendly.com/assets/external/widget.js";
+      script.async = true;
+      document.body.appendChild(script);
+    }
   }
   go(2);
 });

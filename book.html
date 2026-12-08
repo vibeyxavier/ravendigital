@@ -40,8 +40,8 @@ header{border-bottom:1px solid #ECEAE6}
 @keyframes pulse{50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.dot{animation:none}}
 .main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:clamp(56px,7vw,96px)}
-.cal{padding:10px;min-height:700px;display:flex}
-.cal iframe{border:0;width:100%;min-height:680px;border-radius:14px;background:var(--panel)}
+.cal{padding:10px;min-height:720px;display:flex}
+.cal iframe,.cal .calendly-inline-widget{border:0;width:100%;min-width:320px;height:700px;border-radius:14px;background:var(--panel)}
 .empty{flex:1;border:2px dashed #D6D3CC;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);padding:24px}
 .agenda{padding:28px;display:flex;flex-direction:column;gap:20px}
 .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -168,16 +168,23 @@ if (first || biz) {
   if (biz) document.getElementById("statusText").textContent = "Scan reserved for " + biz;
 }
 
-/* Calendar embed with the lead's details filled in */
+/* Calendly inline widget, with the lead's name and email filled in */
 if (CONFIG.calendarUrl) {
   const u = new URL(CONFIG.calendarUrl);
   const name = [qs.get("first_name"), qs.get("last_name")].filter(Boolean).join(" ");
   if (name) u.searchParams.set("name", name);
-  ["first_name","last_name","email","phone"].forEach(k => { if (qs.get(k)) u.searchParams.set(k, qs.get(k)); });
+  if (qs.get("email")) u.searchParams.set("email", qs.get("email"));
   ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k => { if (qs.get(k)) u.searchParams.set(k, qs.get(k)); });
-  const f = document.createElement("iframe");
-  f.src = u.toString(); f.title = "Choose a time for your audit call";
-  document.getElementById("cal").replaceChildren(f);
+  const widget = document.createElement("div");
+  widget.className = "calendly-inline-widget";
+  widget.setAttribute("data-url", u.toString());
+  widget.style.minWidth = "320px";
+  widget.style.height = "700px";
+  document.getElementById("cal").replaceChildren(widget);
+  const script = document.createElement("script");
+  script.src = "https://assets.calendly.com/assets/external/widget.js";
+  script.async = true;
+  document.body.appendChild(script);
 }
 
 /* Booking confirmed: Calendly posts this event; GHL users can also redirect to ?booked=1 */

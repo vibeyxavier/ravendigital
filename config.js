@@ -10,7 +10,7 @@ window.SITE_CONFIG = {
   leadEndpoint: "/api/lead",          // form submissions go here; the Vercel function forwards them to your CRM
   bookPageUrl: "/book",               // qualified applicants go here with their details filled in; set to "" to show the calendar inline instead
 
-  calendarUrl: "",                    // your GHL or Calendly booking link, for example "https://api.leadconnectorhq.com/widget/booking/XXXX"
+  calendarUrl: "https://calendly.com/marketing_engineerx/30min?hide_event_type_details=1&hide_gdpr_banner=1",
   metaPixelId: "",                    // your Meta Pixel ID, for example "123456789012345"
 
   lowBudget: "Under $1,000"           // applicants who choose this budget get the emailed report instead of the calendar
