@@ -8,7 +8,7 @@ window.SITE_CONFIG = {
   brand: "Raven Digital Marketing",   // shown in the header, footer and booking page
 
   leadEndpoint: "/api/lead",          // form submissions go here; the Vercel function forwards them to your CRM
-  bookPageUrl: "/book",               // qualified applicants go here with their details filled in; set to "" to show the calendar inline instead
+  bookPageUrl: "/book",               // direct link to the booking page. The landing page shows the calendar inline once the form is complete
 
   calendarUrl: "https://calendly.com/marketing_engineerx/30min?hide_event_type_details=1&hide_gdpr_banner=1",
   metaPixelId: "",                    // your Meta Pixel ID, for example "123456789012345"

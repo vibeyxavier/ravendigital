@@ -3,7 +3,7 @@
 Read this before changing anything in this repo.
 
 ## What this is
-Marketing site for **Raven Digital Marketing**, an AI search visibility (AEO) agency. It sells a free **AI Visibility Audit**: we check how often ChatGPT, Google AI Overviews, Gemini, Claude, Perplexity and Copilot name a business across 100 buyer questions, then sell a monthly service to make the business the one AI recommends. Paid traffic (Meta ads, about $20/day to start) and cold email send people to the landing page.
+Marketing site for **Raven Digital Marketing**, an AI search visibility (AEO) agency. It sells a free **AI Visibility Audit**: we check how often ChatGPT, Google AI Overviews, Gemini, Claude, Perplexity and Copilot name a business, then sell a monthly service to make the business the one AI recommends. Paid traffic (Meta ads, about $20/day to start) and cold email send people to the landing page.
 
 Primary goal of every page: **qualified applications and booked audit calls.** Do not add anything that distracts from the form.
 
@@ -31,12 +31,12 @@ Primary goal of every page: **qualified applications and booked audit calls.** D
 - The business serves any company that wants to show up in AI search (local, professional services, ecommerce, SaaS, B2B). **Do not target home services businesses** (plumbers, HVAC, roofing, etc.).
 
 ## Pages
-- `index.html`: hero with an interactive AI answer demo (tabs for Local, Software, Online store; toggle Today / After 90 days), platform strip, problem section with two sourced stats, audit banner, "How AI decides" four signals, two step application with guarantee, FAQ, final CTA.
-- `book.html`: reads `first_name`, `last_name`, `email`, `phone`, `business_name` and UTMs from the URL, personalizes the headline, embeds the calendar with those details, shows the call agenda, and switches to a confirmation state on `?booked=1` or Calendly's booking event.
+- `index.html`: short booking page. Logo nav, centered guarantee, sourced proof, platform strip, two tile questions plus contact fields. The form sends itself when it is valid. A blurred calendar stays locked until then. Qualified applicants (budget above `lowBudget`) see the Calendly widget on the right, prefilled with name and email. `Under $1,000` sees "You are on the list" and gets the emailed report. Then how it works, FAQ, and a closing line.
+- `book.html`: the same calendar for a direct link. Reads `first_name`, `last_name`, `email`, `phone`, `business_name` and UTMs from the URL, embeds the calendar, and switches to a confirmation state on `?booked=1` or Calendly's booking event.
 - `privacy.html`, `terms.html`: templates with bracketed placeholders for an attorney to complete.
 
 ## Tracking
-- Meta Pixel loads only when `metaPixelId` is set. Events: `PageView` (both pages), `Lead` (step 2 submit), `Schedule` (booking confirmed).
+- Meta Pixel loads only when `metaPixelId` is set. Events: `PageView`, `Lead` (form complete), `Schedule` (booking confirmed).
 - UTM parameters and `fbclid` are captured on the landing page and sent with every lead and to the booking page.
 
 ## Pricing and offer (for copy reference)

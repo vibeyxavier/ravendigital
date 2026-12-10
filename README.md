@@ -25,10 +25,10 @@ Plain HTML, CSS and JavaScript with one Vercel serverless function. No build ste
 ## How the funnel works
 
 1. A visitor lands on `/` from an ad (UTM parameters and `fbclid` are captured).
-2. **Step 1** of the form collects contact details and immediately sends a `stage: partial` lead to `/api/lead`, so drop offs are still captured.
-3. **Step 2** collects qualifying answers and sends a `stage: complete` lead with `qualified: yes/no`. The Meta Pixel fires a **Lead** event.
-4. Applicants whose budget is `Under $1,000` see a thank you message and get the emailed report. Everyone else is sent to `/book` with their name, email, phone and business filled in.
-5. `/book` shows the calendar (prefilled), and when a booking completes it shows a confirmation screen and fires a Meta **Schedule** event.
+2. They answer two questions (business type and monthly budget), then enter contact details. The form sends itself once everything is valid. There is no Continue button.
+3. That send is a `stage: complete` lead with `qualified: yes/no`. The Meta Pixel fires a **Lead** event.
+4. Applicants whose budget is `Under $1,000` see "You are on the list" and get the emailed report. Everyone else sees the calendar on the same page, with name and email filled in.
+5. When a booking completes, the page shows a confirmation note and fires a Meta **Schedule** event. `/book` is the same calendar for anyone who opens that link directly.
 
 ## 1. Edit your settings
 
@@ -106,7 +106,7 @@ Zapier and Make work the same way: use a "Catch Hook" URL as `LEAD_WEBHOOK_URL`.
 - [ ] `calendarUrl` and `metaPixelId` set in `config.js`
 - [ ] `LEAD_WEBHOOK_URL` set in Vercel and a test lead arrived in the CRM
 - [ ] Test lead with budget "Under $1,000" sees the thank you message
-- [ ] Test lead with a higher budget lands on `/book` with the calendar prefilled
+- [ ] Test lead with a higher budget unlocks the calendar on the landing page, with name and email filled in
 - [ ] A test booking shows the confirmation screen
 - [ ] Meta Events Manager shows PageView, Lead and Schedule
 - [ ] Privacy and terms pages reviewed and completed (no brackets left)
