@@ -41,8 +41,8 @@ Primary goal of every page: **qualified applications and booked audit calls.** D
 
 ## Pricing and offer (for copy reference)
 - Free AI Visibility Audit on a 30 minute call; the prospect keeps the report.
-- Plans: Get Found $997/mo, Get Recommended $1,997/mo (most chosen), Own the Answer $3,500+/mo. No setup fee. No contracts. The client owns everything we build.
-- Promise: get recommended in AI search in 30 days, or you don't pay.
+- Plans start at $2,000 a month with a 90 day initial term and no setup fee. The client owns everything we build.
+- Money back guarantee: if AI is not recommending the client on the audit questions within 30 days, they get their money back.
 
 ## Backlog (good next tasks)
 1. Add a real headshot of Xavier to `book.html` (replace the "XM" initials circle in `.av`).
